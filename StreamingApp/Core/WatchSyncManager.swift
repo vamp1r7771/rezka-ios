@@ -1,5 +1,5 @@
 import Foundation
-import Observation
+import Perception
 
 @MainActor
 protocol WatchHistorySyncBackend {
@@ -11,7 +11,7 @@ extension ServerWatchSyncClient: WatchHistorySyncBackend {}
 /// One serialized sync loop owns both transports. Late replies cannot replace new
 /// playback, and selecting another provider invalidates work from the old one.
 @MainActor
-@Observable
+@Perceptible
 final class WatchSyncManager {
     private let defaults: UserDefaults
     let serverClient: ServerWatchSyncClient
@@ -19,13 +19,13 @@ final class WatchSyncManager {
     private(set) var status = ""
     private(set) var lastError: String?
     private(set) var isSyncing = false
-    @ObservationIgnored private var readLocal: (() -> WatchHistorySnapshot)?
-    @ObservationIgnored private var install: ((WatchHistorySnapshot) -> Void)?
-    @ObservationIgnored private var flight: Task<Void, Never>?
-    @ObservationIgnored private var scheduled: Task<Void, Never>?
-    @ObservationIgnored private var needsSync = false
+    @PerceptionIgnored private var readLocal: (() -> WatchHistorySnapshot)?
+    @PerceptionIgnored private var install: ((WatchHistorySnapshot) -> Void)?
+    @PerceptionIgnored private var flight: Task<Void, Never>?
+    @PerceptionIgnored private var scheduled: Task<Void, Never>?
+    @PerceptionIgnored private var needsSync = false
     private var generation = 0
-    @ObservationIgnored private let appleBackend: (any WatchHistorySyncBackend)?
+    @PerceptionIgnored private let appleBackend: (any WatchHistorySyncBackend)?
 
     static var appleCloudAvailable: Bool {
         #if REZKA_CLOUDKIT

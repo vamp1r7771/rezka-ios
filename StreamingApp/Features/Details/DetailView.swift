@@ -1,5 +1,6 @@
 import SwiftUI
 
+import Perception
 private struct DetailCastMember: Identifiable {
     let person: RezkaLink
     let role: String
@@ -16,6 +17,7 @@ private struct DetailPersonPortrait: View {
     }
 
     var body: some View {
+        WithPerceptionTracking {
         ZStack {
             Circle().fill(AppColors.raised)
             Text(initials).font(.title3.weight(.medium)).foregroundStyle(AppColors.secondaryText)
@@ -28,13 +30,15 @@ private struct DetailPersonPortrait: View {
         .clipShape(Circle())
         .overlay(Circle().stroke(.white.opacity(0.08), lineWidth: 0.5))
         .accessibilityHidden(true)
-    }
+        }
+    
 }
 
 private struct DetailCastListView: View {
     let members: [DetailCastMember]
 
     var body: some View {
+        WithPerceptionTracking {
         List(members) { member in
             NavigationLink { RezkaPersonView(link: member.person) } label: {
                 HStack(spacing: 16) {
@@ -55,7 +59,8 @@ private struct DetailCastListView: View {
         .background(AppColors.background.ignoresSafeArea())
         .navigationTitle("Cast and crew")
         .navigationBarTitleDisplayMode(.inline)
-    }
+        }
+    
 }
 
 private struct DetailInformation: Identifiable {
@@ -70,6 +75,7 @@ private struct DetailScrollTracking: ViewModifier {
 
     @ViewBuilder
     func body(content: Content) -> some View {
+        WithPerceptionTracking {
         if #available(iOS 18.0, *) {
             content.onScrollGeometryChange(for: Bool.self) { geometry in
                 geometry.contentOffset.y + geometry.contentInsets.top > heroHeight - 100
@@ -79,7 +85,8 @@ private struct DetailScrollTracking: ViewModifier {
         } else {
             content
         }
-    }
+        }
+    
 }
 
 struct DetailView: View {
@@ -114,6 +121,7 @@ struct DetailView: View {
     }
 
     var body: some View {
+        WithPerceptionTracking {
         GeometryReader { geometry in
         let heroHeight = max(260, min(geometry.size.width * 1.08, min(geometry.size.height * 0.5, 440)))
         ScrollView(showsIndicators: false) {
@@ -145,7 +153,7 @@ struct DetailView: View {
                                 .frame(width: 46, height: 46)
                                 .background(.black.opacity(0.48), in: Circle())
                                 .overlay(Circle().stroke(.white.opacity(0.16), lineWidth: 1))
-                                .symbolEffect(.bounce, value: model.isFavorite(currentItem))
+                                
                         }
                         .accessibilityLabel(model.isFavorite(currentItem) ? "Remove from saved" : "Save title")
                         .premiumTapFeedback()
@@ -267,7 +275,8 @@ struct DetailView: View {
         .appErrorAlert()
         .task(id: item.id) { await loadDetails() }
         .task(id: translatorID) { await loadEpisodes() }
-    }
+        }
+    
 
     private func hero(height: CGFloat) -> some View {
         GeometryReader { geometry in
@@ -530,7 +539,6 @@ struct DetailView: View {
                     }
                     .pickerStyle(.menu)
                     .tint(.white)
-                    .sensoryFeedback(.selection, trigger: model.preferredQuality)
                 }
                 .frame(minHeight: 48)
                 Divider().overlay(.white.opacity(0.04))
@@ -555,7 +563,6 @@ struct DetailView: View {
                             .contentShape(Rectangle())
                         }
                         .tint(.white)
-                        .sensoryFeedback(.selection, trigger: translatorID)
                         .disabled(media.playableTranslators.isEmpty)
                     }
                     .frame(minHeight: 48)
@@ -591,7 +598,6 @@ struct DetailView: View {
                         }
                         .pickerStyle(.menu)
                         .tint(.white)
-                        .sensoryFeedback(.selection, trigger: seasonID)
                     }
                 }
                 if isLoadingEpisodes { ProgressView("Loading episodes") }

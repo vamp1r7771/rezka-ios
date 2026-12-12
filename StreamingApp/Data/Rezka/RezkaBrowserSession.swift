@@ -1,19 +1,19 @@
 import Foundation
-import Observation
+import Perception
 import WebKit
 
 @MainActor
-@Observable
+@Perceptible
 final class RezkaBrowserSession: NSObject, WKNavigationDelegate {
     var isPresented = false
     var status = "Complete the website verification, then continue."
-    @ObservationIgnored let webView: WKWebView
-    @ObservationIgnored private var pending: URLRequest?
-    @ObservationIgnored private var continuation: CheckedContinuation<RezkaHTTPResponse, Error>?
-    @ObservationIgnored private var pendingID: UUID?
-    @ObservationIgnored private var timeoutTask: Task<Void, Never>?
-    @ObservationIgnored private var isFetching = false
-    @ObservationIgnored private var navigationStatus = 200
+    @PerceptionIgnored let webView: WKWebView
+    @PerceptionIgnored private var pending: URLRequest?
+    @PerceptionIgnored private var continuation: CheckedContinuation<RezkaHTTPResponse, Error>?
+    @PerceptionIgnored private var pendingID: UUID?
+    @PerceptionIgnored private var timeoutTask: Task<Void, Never>?
+    @PerceptionIgnored private var isFetching = false
+    @PerceptionIgnored private var navigationStatus = 200
 
     override init() {
         let configuration = WKWebViewConfiguration()

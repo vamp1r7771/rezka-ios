@@ -1,5 +1,5 @@
 import Foundation
-import Observation
+import Perception
 import Security
 
 private struct SyncAccount: Decodable {
@@ -29,7 +29,7 @@ private struct SyncHistoryResponse: Decodable {
 
 /// Syncs viewing history through a server the user hosts. Sync stays off until its address is set in Settings.
 @MainActor
-@Observable
+@Perceptible
 final class ServerWatchSyncClient {
     private let defaults: UserDefaults
     private let session: URLSession

@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		A16B00000000000000000001 /* Perception in Frameworks */ = {isa = PBXBuildFile; productRef = A16B00000000000000000003 /* Perception */; };
 		04A8DF17695EB4600D53316E /* WatchSyncManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6790D1196FD752B43D0C798F /* WatchSyncManager.swift */; };
 		0875A4499A534B1B3C09594D /* RezkaUITestWatchSyncBackend.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC2D6690B4C4A5193B724777 /* RezkaUITestWatchSyncBackend.swift */; };
 		09C561FEDA184F5A3AFC206D /* SearchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2A827C2A837DBA0CBB35C21 /* SearchView.swift */; };
@@ -137,6 +138,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				7AE3219A5B503D7F3B05D208 /* SwiftSoup in Frameworks */,
+				A16B00000000000000000001 /* Perception in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -390,6 +392,7 @@
 			name = RezkaPort;
 			packageProductDependencies = (
 				13DA7281E71604FA25914E10 /* SwiftSoup */,
+				A16B00000000000000000003 /* Perception */,
 			);
 			productName = RezkaPort;
 			productReference = 6577E07A801F4DC8E3592734 /* RezkaPort.app */;
@@ -448,6 +451,7 @@
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
 				584994806D68E959712AC519 /* XCRemoteSwiftPackageReference "SwiftSoup" */,
+				A16B00000000000000000002 /* XCRemoteSwiftPackageReference "swift-perception" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = D929E663A387BA42F3FA1F35 /* Products */;
@@ -654,7 +658,7 @@
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UIUserInterfaceStyle = Dark;
-				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0
 				MARKETING_VERSION = 1.2.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
@@ -791,7 +795,7 @@
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UIUserInterfaceStyle = Dark;
-				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0
 				MARKETING_VERSION = 1.2.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
@@ -854,6 +858,11 @@
 				version = 2.14.1;
 			};
 		};
+		A16B00000000000000000002 /* XCRemoteSwiftPackageReference "swift-perception" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/pointfreeco/swift-perception";
+			requirement = { kind = exactVersion; version = 2.0.12; };
+		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -861,6 +870,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 584994806D68E959712AC519 /* XCRemoteSwiftPackageReference "SwiftSoup" */;
 			productName = SwiftSoup;
+		};
+		A16B00000000000000000003 /* Perception */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A16B00000000000000000002 /* XCRemoteSwiftPackageReference "swift-perception" */;
+			productName = Perception;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

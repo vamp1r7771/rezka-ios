@@ -1,0 +1,50 @@
+name: Build Rezka iOS 16 IPA
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ios16-compat]
+    paths:
+      - 'StreamingApp/**'
+      - 'RezkaPort.xcodeproj/**'
+      - '.github/workflows/build-ios16.yml'
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Show Xcode
+        run: |
+          xcodebuild -version
+          xcode-select -p
+
+      - name: Resolve packages
+        run: xcodebuild -resolvePackageDependencies -project RezkaPort.xcodeproj -scheme RezkaPort
+
+      - name: Build for iOS 16
+        run: |
+          xcodebuild \
+            -project RezkaPort.xcodeproj \
+            -scheme RezkaPort \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build/DerivedData \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+
+      - name: Package unsigned IPA
+        run: |
+          mkdir -p Payload
+          cp -R build/DerivedData/Build/Products/Release-iphoneos/RezkaPort.app Payload/
+          /usr/bin/ditto -c -k --sequesterRsrc --keepParent Payload RezkaPort-iOS16-unsigned.ipa
+
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: RezkaPort-iOS16-unsigned
+          path: RezkaPort-iOS16-unsigned.ipa
+          if-no-files-found: error

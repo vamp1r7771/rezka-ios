@@ -1,5 +1,6 @@
 import SwiftUI
 
+import Perception
 struct SearchView: View {
     @Environment(AppModel.self) private var model
     @State private var query = ""
@@ -13,6 +14,7 @@ struct SearchView: View {
     private var hasQuery: Bool { !query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
 
     var body: some View {
+        WithPerceptionTracking {
         ScrollView(showsIndicators: false) {
             VStack(alignment: .leading, spacing: 22) {
                 HStack {
@@ -136,7 +138,8 @@ struct SearchView: View {
                 await loadResults()
             } catch { }
         }
-    }
+        }
+    
 
     private func loadResults(reset: Bool = true) async {
         let term = query.trimmingCharacters(in: .whitespacesAndNewlines)

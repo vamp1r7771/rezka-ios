@@ -1,5 +1,6 @@
 import SwiftUI
 
+import Perception
 struct SettingsView: View {
     @Environment(AppModel.self) private var model
     @State private var showingClearHistoryAlert = false
@@ -14,6 +15,7 @@ struct SettingsView: View {
     private let qualities = ["Auto", "2160p", "1440p", "1080p", "720p", "480p", "360p"]
 
     var body: some View {
+        WithPerceptionTracking {
         List {
             Section("Rezka website") {
                 LabeledContent("Current mirror", value: model.activeMirror)
@@ -181,7 +183,8 @@ struct SettingsView: View {
         } message: {
             Text("This clears watch history and playback progress on this device and devices using the selected sync account. Offline devices apply the change when they reconnect.")
         }
-    }
+        }
+    
 }
 
 struct ExcludedCountriesView: View {
@@ -193,6 +196,7 @@ struct ExcludedCountriesView: View {
     }
 
     var body: some View {
+        WithPerceptionTracking {
         List {
             Section {
                 if !model.excludedCountryCodes.isEmpty {
@@ -221,5 +225,6 @@ struct ExcludedCountriesView: View {
         .navigationTitle("Excluded countries")
         .navigationBarTitleDisplayMode(.inline)
         .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: "Find a country")
-    }
+        }
+    
 }

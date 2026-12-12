@@ -1,4 +1,5 @@
 import SwiftUI
+import Perception
 import UIKit
 
 enum AppColors {
@@ -33,6 +34,7 @@ struct BrandWordmark: View {
     var compact = false
 
     var body: some View {
+        WithPerceptionTracking {
         HStack(spacing: 0) {
             Text("Rez")
                 .foregroundStyle(.white)
@@ -42,7 +44,8 @@ struct BrandWordmark: View {
         .font(compact ? .system(size: 22, weight: .bold) : AppTypography.brand)
         .tracking(-0.8)
         .accessibilityLabel("Rezka")
-    }
+        }
+    
 }
 
 struct PosterPressStyle: ButtonStyle {
@@ -70,7 +73,7 @@ struct PremiumControlPressStyle: ButtonStyle {
 extension View {
     func posterPressFeedback() -> some View {
         buttonStyle(PosterPressStyle())
-            .focusEffectDisabled()
+            
             .simultaneousGesture(TapGesture().onEnded {
                 let feedback = UIImpactFeedbackGenerator(style: .light)
                 feedback.prepare()
@@ -80,7 +83,7 @@ extension View {
 
     func premiumTapFeedback() -> some View {
         buttonStyle(PremiumControlPressStyle())
-            .focusEffectDisabled()
+            
             .simultaneousGesture(TapGesture().onEnded {
                 let feedback = UIImpactFeedbackGenerator(style: .light)
                 feedback.prepare()
@@ -101,6 +104,7 @@ struct ArtworkView: View {
     }
 
     var body: some View {
+        WithPerceptionTracking {
         GeometryReader { geometry in
             ZStack(alignment: .bottomLeading) {
                 LinearGradient(
@@ -164,13 +168,15 @@ struct ArtworkView: View {
         .task(id: item.id) {
             if !useOriginal { await model.preparePreviewArtwork(for: item) }
         }
-    }
+        }
+    
 }
 
 struct MediaCard: View {
     let item: MediaItem
 
     var body: some View {
+        WithPerceptionTracking {
         VStack(alignment: .leading, spacing: 9) {
             ZStack(alignment: .topTrailing) {
                 ArtworkView(item: item)
@@ -210,7 +216,8 @@ struct MediaCard: View {
         }
         .contentShape(Rectangle())
         .accessibilityElement(children: .combine)
-    }
+        }
+    
 }
 
 struct SectionHeading: View {
@@ -219,6 +226,7 @@ struct SectionHeading: View {
     var action: (() -> Void)?
 
     var body: some View {
+        WithPerceptionTracking {
         HStack(alignment: .firstTextBaseline) {
             Text(title)
                 .font(AppTypography.sectionTitle)
@@ -232,7 +240,8 @@ struct SectionHeading: View {
                     .foregroundStyle(AppColors.accent)
             }
         }
-    }
+        }
+    
 }
 
 struct EmptyStateView: View {
@@ -251,6 +260,7 @@ struct EmptyStateView: View {
     }
 
     var body: some View {
+        WithPerceptionTracking {
         VStack(spacing: 14) {
             Image(systemName: icon)
                 .font(.system(size: 32, weight: .light))
@@ -280,7 +290,8 @@ struct EmptyStateView: View {
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, 54)
-    }
+        }
+    
 }
 
 struct MediaGrid: View {
@@ -290,6 +301,7 @@ struct MediaGrid: View {
     private let columns = [GridItem(.flexible(), spacing: 14), GridItem(.flexible(), spacing: 14)]
 
     var body: some View {
+        WithPerceptionTracking {
         LazyVGrid(columns: columns, alignment: .leading, spacing: 22) {
             ForEach(items) { item in
                 if let onSelect {
@@ -302,13 +314,15 @@ struct MediaGrid: View {
                 }
             }
         }
-    }
+        }
+    
 }
 
 struct AppErrorAlert: ViewModifier {
     @Environment(AppModel.self) private var model
 
     func body(content: Content) -> some View {
+        WithPerceptionTracking {
         content.alert("Something went wrong", isPresented: Binding(
             get: { model.errorMessage != nil },
             set: { if !$0 { model.errorMessage = nil } }
@@ -317,7 +331,8 @@ struct AppErrorAlert: ViewModifier {
         } message: {
             Text(model.errorMessage ?? "Please try again.")
         }
-    }
+        }
+    
 }
 
 extension View {

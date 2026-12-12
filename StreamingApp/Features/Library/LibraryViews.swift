@@ -1,9 +1,11 @@
 import SwiftUI
 
+import Perception
 struct FavoritesView: View {
     @Environment(AppModel.self) private var model
 
     var body: some View {
+        WithPerceptionTracking {
         ScrollView(showsIndicators: false) {
             VStack(alignment: .leading, spacing: 18) {
                 if model.favorites.isEmpty {
@@ -33,13 +35,15 @@ struct FavoritesView: View {
         .background(AppColors.background.ignoresSafeArea())
         .navigationTitle("Saved")
         .navigationBarTitleDisplayMode(.large)
-    }
+        }
+    
 }
 
 struct DownloadsView: View {
     @Environment(AppModel.self) private var model
 
     var body: some View {
+        WithPerceptionTracking {
         ScrollView(showsIndicators: false) {
             VStack(alignment: .leading, spacing: 16) {
                 ForEach(model.downloadProgress.keys.sorted(), id: \.self) { id in
@@ -87,7 +91,8 @@ struct DownloadsView: View {
         .navigationTitle("Downloads")
         .navigationBarTitleDisplayMode(.large)
         .appErrorAlert()
-    }
+        }
+    
 }
 
 struct HistoryView: View {
@@ -95,6 +100,7 @@ struct HistoryView: View {
     @State private var showingClearHistoryAlert = false
 
     var body: some View {
+        WithPerceptionTracking {
         ScrollView(showsIndicators: false) {
             VStack(alignment: .leading, spacing: 16) {
                 if model.history.isEmpty {
@@ -167,5 +173,6 @@ struct HistoryView: View {
         } message: {
             Text("This removes saved playback progress from this iPhone.")
         }
-    }
+        }
+    
 }

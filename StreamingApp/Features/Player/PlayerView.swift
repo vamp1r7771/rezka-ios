@@ -2,6 +2,7 @@ import AVKit
 import Combine
 import SwiftUI
 
+import Perception
 struct PlayerView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
@@ -37,6 +38,7 @@ struct PlayerView: View {
     }
 
     var body: some View {
+        WithPerceptionTracking {
         NativeFullscreenPlayer(player: player, playbackDescription: playbackDescription, onPresent: startPlayback,
                                onStop: stopPlayback,
                                onClose: { saveAndStop(); dismiss() })
@@ -54,7 +56,8 @@ struct PlayerView: View {
                 guard notification.object as? AVPlayerItem === player.currentItem else { return }
                 finishEpisode()
             }
-    }
+        }
+    
 
     private var playbackDescription: String {
         guard let season = request?.season, let episode = request?.episode else { return item.title }

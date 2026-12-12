@@ -1,8 +1,8 @@
 import Foundation
-import Observation
+import Perception
 
 @MainActor
-@Observable
+@Perceptible
 final class AppModel {
     let contentSource: RezkaContentSource
     let browser: RezkaBrowserSession
@@ -25,8 +25,8 @@ final class AppModel {
     private var detailItems: [String: MediaItem] = [:]
     private var originalArtworkURLs: [String: URL] = [:]
     private var previewArtworkURLs: [String: URL] = [:]
-    @ObservationIgnored private var previewRequests = Set<String>()
-    @ObservationIgnored private var attemptedPreviewRequests = Set<String>()
+    @PerceptionIgnored private var previewRequests = Set<String>()
+    @PerceptionIgnored private var attemptedPreviewRequests = Set<String>()
     private(set) var customItems: [MediaItem]
     private(set) var favoriteIDs: Set<String>
     private(set) var history: [WatchRecord]

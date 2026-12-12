@@ -1,5 +1,6 @@
 import SwiftUI
 
+import Perception
 struct RezkaCatalogueView: View {
     @Environment(AppModel.self) private var model
     private let link: RezkaLink?
@@ -27,6 +28,7 @@ struct RezkaCatalogueView: View {
     }
 
     var body: some View {
+        WithPerceptionTracking {
         ScrollView(showsIndicators: false) {
             VStack(alignment: .leading, spacing: 20) {
                 let visibleItems = model.visibleItems(items)
@@ -74,7 +76,8 @@ struct RezkaCatalogueView: View {
         .navigationBarTitleDisplayMode(.inline)
         .task { if page == 0 { await load() } }
         .task(id: model.excludedCountryCodes) { _ = await model.countryChecked(items) }
-    }
+        }
+    
 
     private func load() async {
         guard !isLoading else { return }
@@ -101,6 +104,7 @@ struct RezkaCuratedTitlesView: View {
     let items: [MediaItem]
 
     var body: some View {
+        WithPerceptionTracking {
         ScrollView {
             MediaGrid(items: model.visibleItems(items))
                 .padding(20)
@@ -109,7 +113,8 @@ struct RezkaCuratedTitlesView: View {
         .toolbar(.visible, for: .navigationBar)
         .navigationTitle(title)
         .navigationBarTitleDisplayMode(.inline)
-    }
+        }
+    
 }
 
 struct RezkaPersonView: View {
@@ -119,6 +124,7 @@ struct RezkaPersonView: View {
     @State private var errorMessage: String?
 
     var body: some View {
+        WithPerceptionTracking {
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
                 if let person {
@@ -170,7 +176,8 @@ struct RezkaPersonView: View {
         .navigationBarTitleDisplayMode(.inline)
         .task { await load() }
         .task(id: model.excludedCountryCodes) { _ = await model.countryChecked(person?.filmography ?? []) }
-    }
+        }
+    
 
     private func load() async {
         errorMessage = nil
@@ -194,6 +201,7 @@ struct RezkaCommentsView: View {
     @State private var errorMessage: String?
 
     var body: some View {
+        WithPerceptionTracking {
         ScrollView {
             LazyVStack(alignment: .leading, spacing: 20) {
                 ForEach(comments) { comment in
@@ -249,7 +257,8 @@ struct RezkaCommentsView: View {
         .toolbar(.visible, for: .navigationBar)
         .navigationTitle("Comments")
         .task { if page == 0 { await load() } }
-    }
+        }
+    
 
     private func load() async {
         guard !isLoading else { return }
@@ -277,6 +286,7 @@ struct RezkaCategoriesView: View {
     }
 
     var body: some View {
+        WithPerceptionTracking {
         ScrollView(showsIndicators: false) {
             LazyVStack(alignment: .leading, spacing: 24) {
                 if model.categories.isEmpty {
@@ -333,9 +343,9 @@ struct RezkaCategoriesView: View {
         .toolbar(.visible, for: .navigationBar)
         .navigationTitle("Categories")
         .navigationBarTitleDisplayMode(.inline)
-        .sensoryFeedback(.selection, trigger: selectedKind)
         .task { if model.categories.isEmpty { await model.loadHome() } }
-    }
+        }
+    
 }
 
 private struct RezkaCategoryTile: View {
@@ -399,6 +409,7 @@ private struct RezkaCategoryTile: View {
     ]
 
     var body: some View {
+        WithPerceptionTracking {
         GeometryReader { geometry in
             ZStack(alignment: .bottomLeading) {
                 AppColors.surface
@@ -430,12 +441,14 @@ private struct RezkaCategoryTile: View {
         .contentShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(category.title)
-    }
+        }
+    
 }
 
 struct RezkaCollectionCard: View {
     let collection: RezkaCollection
     var body: some View {
+        WithPerceptionTracking {
         NavigationLink { RezkaCatalogueView(link: RezkaLink(name: collection.title, url: collection.url)) } label: {
             VStack(alignment: .leading, spacing: 8) {
                 CachedArtwork(url: collection.imageURL, transaction: Transaction(animation: .easeInOut(duration: 0.24))) { phase in
@@ -477,7 +490,8 @@ struct RezkaCollectionCard: View {
             .frame(width: 152, alignment: .leading)
         }.posterPressFeedback()
         .accessibilityIdentifier("collection-\(collection.title)")
-    }
+        }
+    
 }
 
 struct RezkaCollectionsView: View {
@@ -489,6 +503,7 @@ struct RezkaCollectionsView: View {
     @State private var errorMessage: String?
 
     var body: some View {
+        WithPerceptionTracking {
         ScrollView {
             VStack(spacing: 18) {
                 if collections.isEmpty && isLoading {
@@ -526,7 +541,8 @@ struct RezkaCollectionsView: View {
         .navigationTitle("Collections")
         .navigationBarTitleDisplayMode(.inline)
         .task { if collections.isEmpty { await load() } }
-    }
+        }
+    
 
     private func load() async {
         guard !isLoading else { return }

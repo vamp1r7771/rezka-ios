@@ -1,5 +1,6 @@
 import SwiftUI
 
+import Perception
 @main
 struct RezkaPortApp: App {
     @State private var model = AppModel()
@@ -18,6 +19,7 @@ struct MainTabsView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.scenePhase) private var scenePhase
     var body: some View {
+        WithPerceptionTracking {
         TabView(selection: Binding(get: { model.selectedTab }, set: { model.selectedTab = $0 })) {
             NavigationStack {
                 HomeView()
@@ -50,7 +52,6 @@ struct MainTabsView: View {
             .tag(4)
         }
         .toolbarBackground(.automatic, for: .tabBar)
-        .sensoryFeedback(.selection, trigger: model.selectedTab)
         .task(id: model.excludedCountryCodes) { await model.checkCatalogueCountries() }
         .sheet(isPresented: Binding(get: { model.browser.isPresented }, set: { if !$0 { model.browser.cancel() } })) {
             RezkaVerificationView(session: model.browser)
@@ -72,7 +73,7 @@ struct MainTabsView: View {
                 do { try await Task.sleep(for: .seconds(20)) } catch { return }
             }
         }
-        .onChange(of: scenePhase) { _, phase in
+        .onChange(of: scenePhase) { phase in
             Task {
                 guard phase == .background else { return }
                 let background = WatchHistoryBackgroundTask {
@@ -82,7 +83,8 @@ struct MainTabsView: View {
                 await model.syncHistoryBeforeLeaving()
             }
         }
-    }
+        }
+    
 }
 
 /// Give the final playback save bounded time to upload when the app backgrounds.

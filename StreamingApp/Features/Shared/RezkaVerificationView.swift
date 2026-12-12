@@ -1,10 +1,12 @@
 import SwiftUI
+import Perception
 import WebKit
 
 struct RezkaVerificationView: View {
     let session: RezkaBrowserSession
 
     var body: some View {
+        WithPerceptionTracking {
         NavigationStack {
             VStack(spacing: 0) {
                 Text(session.status)
@@ -28,7 +30,8 @@ struct RezkaVerificationView: View {
             }
         }
         .interactiveDismissDisabled()
-    }
+        }
+    
 
     private struct BrowserView: UIViewRepresentable {
         let webView: WKWebView

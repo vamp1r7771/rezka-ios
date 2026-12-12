@@ -1,5 +1,6 @@
 import SwiftUI
 
+import Perception
 struct HomeView: View {
     @Environment(AppModel.self) private var model
     @State private var selectedKind: MediaKind?
@@ -25,6 +26,7 @@ struct HomeView: View {
     }
 
     var body: some View {
+        WithPerceptionTracking {
         GeometryReader { geometry in
         ScrollView(showsIndicators: false) {
             VStack(alignment: .leading, spacing: 26) {
@@ -172,7 +174,8 @@ struct HomeView: View {
         .task(id: model.excludedCountryCodes) { _ = await model.countryChecked(categoryItems) }
         .refreshable { await model.refreshCloudHistory(); await model.loadHome(); await model.loadDiscovery(force: true) }
         }
-    }
+        }
+    
 
     private var topBar: some View {
         HStack(spacing: 12) {
@@ -293,10 +296,10 @@ struct HomeView: View {
                 .padding(.horizontal, 20)
                 .id("continue-watching-row")
             }
-            .defaultScrollAnchor(.leading)
+            
             .padding(.horizontal, -20)
-            .scrollClipDisabled()
-            .onChange(of: model.continueWatching.map(\.id)) { _, ids in
+            
+            .onChange(of: model.continueWatching.map(\.id)) { ids in
                 guard !ids.isEmpty else { return }
                 withAnimation(reduceMotion ? nil : .spring(response: 0.48, dampingFraction: 0.85)) {
                     proxy.scrollTo("continue-watching-row", anchor: .leading)
@@ -379,7 +382,7 @@ struct HomeView: View {
                     .scrollTargetLayout()
                 }
                 .padding(.horizontal, -20)
-                .scrollClipDisabled()
+                
                 .scrollTargetBehavior(.viewAligned)
             }
         }
