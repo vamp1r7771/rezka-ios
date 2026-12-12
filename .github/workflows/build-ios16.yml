@@ -30,6 +30,7 @@ jobs:
       - name: Build for iOS 16
         run: |
           xcodebuild \
+            -skipMacroValidation \
             -project RezkaPort.xcodeproj \
             -scheme RezkaPort \
             -configuration Release \
