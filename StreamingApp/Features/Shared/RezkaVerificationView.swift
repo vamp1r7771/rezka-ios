@@ -31,6 +31,7 @@ struct RezkaVerificationView: View {
         }
         .interactiveDismissDisabled()
         }
+    }
     
 
     private struct BrowserView: UIViewRepresentable {

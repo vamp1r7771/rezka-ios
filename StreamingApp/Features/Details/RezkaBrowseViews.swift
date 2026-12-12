@@ -77,6 +77,7 @@ struct RezkaCatalogueView: View {
         .task { if page == 0 { await load() } }
         .task(id: model.excludedCountryCodes) { _ = await model.countryChecked(items) }
         }
+    }
     
 
     private func load() async {
@@ -114,6 +115,7 @@ struct RezkaCuratedTitlesView: View {
         .navigationTitle(title)
         .navigationBarTitleDisplayMode(.inline)
         }
+    }
     
 }
 
@@ -177,6 +179,7 @@ struct RezkaPersonView: View {
         .task { await load() }
         .task(id: model.excludedCountryCodes) { _ = await model.countryChecked(person?.filmography ?? []) }
         }
+    }
     
 
     private func load() async {
@@ -258,6 +261,7 @@ struct RezkaCommentsView: View {
         .navigationTitle("Comments")
         .task { if page == 0 { await load() } }
         }
+    }
     
 
     private func load() async {
@@ -345,6 +349,7 @@ struct RezkaCategoriesView: View {
         .navigationBarTitleDisplayMode(.inline)
         .task { if model.categories.isEmpty { await model.loadHome() } }
         }
+    }
     
 }
 
@@ -442,6 +447,7 @@ private struct RezkaCategoryTile: View {
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(category.title)
         }
+    }
     
 }
 
@@ -491,6 +497,7 @@ struct RezkaCollectionCard: View {
         }.posterPressFeedback()
         .accessibilityIdentifier("collection-\(collection.title)")
         }
+    }
     
 }
 
@@ -542,6 +549,7 @@ struct RezkaCollectionsView: View {
         .navigationBarTitleDisplayMode(.inline)
         .task { if collections.isEmpty { await load() } }
         }
+    }
     
 
     private func load() async {

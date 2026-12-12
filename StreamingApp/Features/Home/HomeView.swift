@@ -175,6 +175,7 @@ struct HomeView: View {
         .refreshable { await model.refreshCloudHistory(); await model.loadHome(); await model.loadDiscovery(force: true) }
         }
         }
+    }
     
 
     private var topBar: some View {

@@ -57,6 +57,7 @@ struct PlayerView: View {
                 finishEpisode()
             }
         }
+    }
     
 
     private var playbackDescription: String {

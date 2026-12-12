@@ -139,6 +139,7 @@ struct SearchView: View {
             } catch { }
         }
         }
+    }
     
 
     private func loadResults(reset: Bool = true) async {

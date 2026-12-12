@@ -84,6 +84,7 @@ struct MainTabsView: View {
             }
         }
         }
+    }
     
 }
 

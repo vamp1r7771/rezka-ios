@@ -36,6 +36,7 @@ struct FavoritesView: View {
         .navigationTitle("Saved")
         .navigationBarTitleDisplayMode(.large)
         }
+    }
     
 }
 
@@ -92,6 +93,7 @@ struct DownloadsView: View {
         .navigationBarTitleDisplayMode(.large)
         .appErrorAlert()
         }
+    }
     
 }
 
@@ -174,5 +176,6 @@ struct HistoryView: View {
             Text("This removes saved playback progress from this iPhone.")
         }
         }
+    }
     
 }

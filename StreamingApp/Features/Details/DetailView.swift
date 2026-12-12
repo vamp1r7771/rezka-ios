@@ -31,6 +31,7 @@ private struct DetailPersonPortrait: View {
         .overlay(Circle().stroke(.white.opacity(0.08), lineWidth: 0.5))
         .accessibilityHidden(true)
         }
+    }
     
 }
 
@@ -60,6 +61,7 @@ private struct DetailCastListView: View {
         .navigationTitle("Cast and crew")
         .navigationBarTitleDisplayMode(.inline)
         }
+    }
     
 }
 
@@ -86,6 +88,7 @@ private struct DetailScrollTracking: ViewModifier {
             content
         }
         }
+    }
     
 }
 
@@ -276,6 +279,7 @@ struct DetailView: View {
         .task(id: item.id) { await loadDetails() }
         .task(id: translatorID) { await loadEpisodes() }
         }
+    }
     
 
     private func hero(height: CGFloat) -> some View {

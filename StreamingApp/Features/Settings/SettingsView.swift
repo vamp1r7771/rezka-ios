@@ -184,6 +184,7 @@ struct SettingsView: View {
             Text("This clears watch history and playback progress on this device and devices using the selected sync account. Offline devices apply the change when they reconnect.")
         }
         }
+    }
     
 }
 
@@ -226,5 +227,6 @@ struct ExcludedCountriesView: View {
         .navigationBarTitleDisplayMode(.inline)
         .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: "Find a country")
         }
+    }
     
 }
