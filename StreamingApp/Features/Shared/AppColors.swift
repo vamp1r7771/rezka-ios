@@ -48,6 +48,8 @@ struct BrandWordmark: View {
     
 }
 
+}
+
 struct PosterPressStyle: ButtonStyle {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -172,6 +174,8 @@ struct ArtworkView: View {
     
 }
 
+}
+
 struct MediaCard: View {
     let item: MediaItem
 
@@ -220,6 +224,8 @@ struct MediaCard: View {
     
 }
 
+}
+
 struct SectionHeading: View {
     let title: String
     var actionTitle: String?
@@ -242,6 +248,8 @@ struct SectionHeading: View {
         }
         }
     
+}
+
 }
 
 struct EmptyStateView: View {
@@ -294,6 +302,8 @@ struct EmptyStateView: View {
     
 }
 
+}
+
 struct MediaGrid: View {
     let items: [MediaItem]
     var onSelect: ((MediaItem) -> Void)?
@@ -318,6 +328,8 @@ struct MediaGrid: View {
     
 }
 
+}
+
 struct AppErrorAlert: ViewModifier {
     @Environment(AppModel.self) private var model
 
@@ -333,6 +345,8 @@ struct AppErrorAlert: ViewModifier {
         }
         }
     
+}
+
 }
 
 extension View {
