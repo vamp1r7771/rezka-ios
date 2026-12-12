@@ -45,7 +45,11 @@ struct PlayerView: View {
             .ignoresSafeArea()
             .background(Color.black.ignoresSafeArea())
             .statusBarHidden()
-            .onChange(of: scenePhase) { if scenePhase != .active { saveProgress() } }
+            .onChange(of: scenePhase, perform: { newPhase in
+                if newPhase != .active {
+                    saveProgress()
+                }
+            })
             .onReceive(player.publisher(for: \.timeControlStatus)) { status in
                 if status == .paused {
                     saveProgress()

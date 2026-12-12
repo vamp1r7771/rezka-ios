@@ -380,11 +380,9 @@ struct HomeView: View {
                     }
                     .padding(.horizontal, 20)
                     .padding(.vertical, 4)
-                    .scrollTargetLayout()
                 }
                 .padding(.horizontal, -20)
                 
-                .scrollTargetBehavior(.viewAligned)
             }
         }
     }
